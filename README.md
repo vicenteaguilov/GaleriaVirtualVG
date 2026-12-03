@@ -39,20 +39,23 @@ Una galería virtual que simula una feria de videojuegos, donde el jugador puede
 
 ## 4 · Decisiones
 
-- Qué decidí y por qué (luz, sonido, materiales, interacción).
-- Qué cambió respecto de lo que propuse en la Solemne 1, y por qué.
+A pesar de no estar aún completamente implementado, decidí que la galería se divida en puestos claramente seccionados. Cada uno cuenta con decoraciones y su monitor principal donde corre el tráiler del juego en loop, y se puede simplemente clickear el sector para moverse a él y tener una buena vista de la información del juego. El seccionado me permite también manejar el volumen espacial de forma más cómoda, considerando que los tráilers están siempre reproduciéndose y no debiesen interferir entre sí.
+Decidí también separar el audio de los videos por motivos de optimización. Surge gracias a ello la dificultad de que estén siempre sincronizados, y algunos errores del audio en específico.
+
+Respecto a la solemne 1, un cambio importante fue el de la calidad de videos e imágenes. Originalmente, considerando la potencia de computadores, su resolución y la poca cantidad de polígonos en escena, esperaba poder usar videos e imágenes de alta resolución, pero eso creo inmediatamente problemas de rendimiento incluso con sólo dos videos reproduciéndose al mismo tiempo. Además, nada estará nunca en pantalla completa, por lo que la resolución excesiva era innecesaria.
+La decisión de los puestos seccionados y con decoraciones propias también fue un cambio, puesto que antes lo había limitado más en temas de alcance. Durante el desarrollo me di cuenta de que era posiblemente una limitación muy estricta, por lo que decidí darle más espacio al decorado.
 
 ## 5 · Testing
 
 Video del recorrido: https://...
 
 ### Abrir el enlace en ventana privada
-- Resultado: ...
-- Ajuste que hice: ...
+- Resultado: funciona de la misma forma que en ventanas normales en el navegador.
+- Ajuste que hice: ninguno para esto en específico, al menos.
 
 ### Dispositivo elegido
-- Resultado: ...
-- Ajuste que hice: ...
+- Resultado: funcional y cómodo, pero de menor rendimiento del que esperaba (es bastante distinto correr una aplicación web que local). Requiere aún así hacer ajustes de valores para que el movimiento se sienta bien.
+- Ajuste que hice: valores en cuanto a tamaño de escenas, movimiento, velocidades, etc., cosa de ajustarse mejor al escenario y el tipo de experiencia.
 
 ### Interacciones, una por una
 - Resultado: ...
@@ -72,9 +75,14 @@ Video del recorrido: https://...
 
 ## 6 · Uso de IA
 
-- Qué le pedí a la IA (herramienta y para qué).
-- Qué hice yo y qué cambié de lo que me entregó.
+Utilicé Deepseek para obtener documentación más rápida con respecto a features que necesitaba, como implementación de videos como texturas y el uso de sonido espacial. No solicité código.
 
 ## 7 · Pendientes para el examen
 
-- Lo que falta, en orden de importancia.
+- Implementación modular de puestos de videojuegos (un mismo set de componentes que sea replicable por código sólo cambiando valores, sin tener que copiar y pegar todo varias veces)
+- Modelos 3D para decorar
+- Interacción con puestos como secciones espaciales del lugar
+- Enfoque ajustado de cámara hacia la información relevante de los videojuegos en sus puestos
+- Ajustes de movimiento y fluidez
+- Ajustes de optimización
+- Al menos 5 juegos en total en la sala
