@@ -6,7 +6,7 @@ Vicente Aguiló Vidal · Realidades Extendidas y Experiencias Inmersivas · UGM 
 
 Una galería virtual que simula una feria de videojuegos, donde el jugador puede recorrer diversos y coloridos puestos donde se presentan videojuegos chilenos a través de videos, imágenes clave, descripciones curadas y enlaces de utilidad, aportando una llamativa experiencia de descubrimiento para aquellos interesados en la industria nacional.
 
-- Palabra que busco transmitir: ...
+- Palabra que busco transmitir: Curiosidad, sorpresa, diversión!
 
 ## 2 · Cómo se usa
 
@@ -50,28 +50,28 @@ La decisión de los puestos seccionados y con decoraciones propias también fue 
 Video del recorrido: https://...
 
 ### Abrir el enlace en ventana privada
-- Resultado: funciona de la misma forma que en ventanas normales en el navegador.
-- Ajuste que hice: ninguno para esto en específico, al menos.
+- Resultado: Funciona de la misma forma que en ventanas normales en el navegador.
+- Ajuste que hice: Ninguno para esto en específico, al menos.
 
 ### Dispositivo elegido
-- Resultado: funcional y cómodo, pero de menor rendimiento del que esperaba (es bastante distinto correr una aplicación web que local). Requiere aún así hacer ajustes de valores para que el movimiento se sienta bien.
-- Ajuste que hice: valores en cuanto a tamaño de escenas, movimiento, velocidades, etc., cosa de ajustarse mejor al escenario y el tipo de experiencia.
+- Resultado: Funcional y cómodo, pero de menor rendimiento del que esperaba (es bastante distinto correr una aplicación web que local). Requiere aún así hacer ajustes de valores para que el movimiento se sienta bien.
+- Ajuste que hice: Valores en cuanto a tamaño de escenas, movimiento, velocidades, etc., cosa de ajustarse mejor al escenario y el tipo de experiencia.
 
 ### Interacciones, una por una
-- Resultado: ...
-- Ajuste que hice: ...
+- Resultado: Moverse con WASD; arrastrar la cámara con click izquierdo; observar pantallas y videos; escuchar videos en las pantallas; hacer hover sobre pantallas para ver información en texto e imágenes
+- Ajuste que hice: Funcionalidad para ver información en detalle al hacer hover sobre las pantallas, y ajustados algunos bugs al respecto.
 
 ### Sonido con audífonos
-- Resultado: ...
-- Ajuste que hice: ...
+- Resultado: Funcional en cuanto al sonido espacial, pero requiere ajustes de volumen para una mejor experiencia.
+- Ajuste que hice: Ajustes de valores para el sonido espacial, cosa de que no se intersecten entre sí.
 
 ### Fluidez del recorrido
-- Resultado: ...
-- Ajuste que hice: ...
+- Resultado: Recorrido fluido, aunque con rendimiento un tanto peor al que esperaba. Faltan ajustes de velocidad (cámara y movimiento).
+- Ajuste que hice: Ajustes de valores generales para hacer que el movimiento se sienta mejor.
 
 ### Entrar como si fuera la primera vez
-- Resultado: ...
-- Ajuste que hice: ...
+- Resultado: Vista inmediata al contenido de la sala y un único pasillo por el cual moverse para entrar. No cuenta con indicaciones de controles.
+- Ajuste que hice: Pasillo de entrada y posicionamiento de elementos para que todo sea visible desde el comienzo.
 
 ## 6 · Uso de IA
 
