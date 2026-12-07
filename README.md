@@ -47,7 +47,7 @@ La decisión de los puestos seccionados y con decoraciones propias también fue 
 
 ## 5 · Testing
 
-Video del recorrido: https://...
+Video del recorrido: https://drive.google.com/file/d/1nEEPH3Q84MpSoNOTcsG_ndrmnqZ3hq00/view?usp=sharing
 
 ### Abrir el enlace en ventana privada
 - Resultado: Funciona de la misma forma que en ventanas normales en el navegador.
