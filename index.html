@@ -24,17 +24,14 @@
             // TV
             var tv_model = document.createElement("a-entity");    // Entidad de la tele
             tv_model.setAttribute("gltf-model", "#tv");           // Agrega el asset a la entidad
-            tv_model.setAttribute("position", "0 0.302 -2");      // Propiedades
-            // tv_model.setAttribute("scale", "2 2 2");
             tv_model.setAttribute("rotation", "0 180 0");
             tv_model.setAttribute("sound", {src: data.audio, autoplay: true, refDistance: 3, rolloffFactor: 100, maxDistance: 115, volume: 0.2});
 
             // Video
             var video = document.createElement("a-video");       // Entidad del video
             video.setAttribute("src", data.video);
-            video.setAttribute("position", "0 0.262 -0.022");
+            video.setAttribute("position", "0 0.262 0.023");
             video.setAttribute("scale", "0.672 0.370 1");
-            video.setAttribute("rotation", "0 180 0");
 
             // Texto
             var text = document.createElement("a-text");        // Entidad del texto
@@ -42,9 +39,9 @@
             text.setAttribute("value", data.description);
             text.setAttribute("baseline", "bottom");
             text.setAttribute("align", "left");
-            text.setAttribute("rotation", "0 180 0");
             text.setAttribute("width", "1.2");
-            text.setAttribute("position", "-0.4 0.54 0");
+            text.setAttribute("position", "0.4 0.54 0");
+            //text.setAttribute("visible", "false");
 
             // Cover image
             var cover = document.createElement("a-image");       // Entidad de la imagen de portada
@@ -52,11 +49,11 @@
             cover.setAttribute("src", data.cover);
             cover.setAttribute("position", "0 0.696 -0.01");
             cover.setAttribute("scale", "0.648 0.3645 1");
-            cover.setAttribute("rotation", "0 180 0");
+            //cover.setAttribute("visible", "false");
 
-            tv_model.appendChild(video);
-            tv_model.appendChild(text);
-            tv_model.appendChild(cover);
+            this.el.appendChild(video);
+            this.el.appendChild(text);
+            this.el.appendChild(cover);
             this.el.appendChild(tv_model);                        // Agrega la entidad de la tele a la entidad mayor
           }
         });
@@ -96,31 +93,69 @@
       <a-entity raycaster="objects: .interactuable" cursor="rayOrigin: mouse">
       </a-entity>
 
-      <a-plane
-        position="0 0 -3.674"
-        rotation="-90 0 0"
-        scale="1 0.512 1"
-        width="20"
-        height="20">
-      </a-plane>
+      <!-- Suelo y paredes -->
+      <a-entity id="floor_and_walls" scale="7 1 7">
 
-      <a-plane
-        position="0 0 6.56"
-        rotation="-90 0 0"
-        scale="0.3 0.512 1"
-        width="20"
-        height="20">
-      </a-plane> 
+        <!-- Entrada -->
+        <a-plane position="0 0 2.414" rotation="-90 0 0" scale="1 2.414 1"> </a-plane>
+        <!-- Segmentos de suelo -->
+        <a-plane position="0 0 0" rotation="-90 0 0" scale="1 2.414 1"></a-plane>
+        <a-plane position="0 0 0" rotation="-90 45 0" scale="1 2.414 1"></a-plane>
+        <a-plane position="0 0 0" rotation="-90 90 0" scale="1 2.414 1"></a-plane>
+        <a-plane position="0 0 0" rotation="-90 135 0" scale="1 2.414 1"></a-plane>
+        <!-- Paredes -->
+        <a-entity rotation="0 0 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+        <a-entity rotation="0 45 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+        <a-entity rotation="0 90 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+        <a-entity rotation="0 135 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+        <a-entity rotation="0 225 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+        <a-entity rotation="0 270 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+        <a-entity rotation="0 315 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+
+      </a-entity>
+      
 
       <a-sky color="#222D62">
       </a-sky>
       <!---->
 
       <!-- Implementación de assets -->
-      <a-entity tv-expo="video: #colorbound_video;
-                        description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'; 
-                        cover: #cover_c; 
-                        audio: #colorbound_audio"></a-entity>
+      <a-entity rotation="0 0 0">
+        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
+                  position="0 0.75 -8.4" scale="2 2 1">
+        </a-entity>
+      </a-entity>
+      <a-entity rotation="0 45 0">
+        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
+                  position="0 0.75 -8.4" scale="2 2 1">
+        </a-entity>
+      </a-entity>
+      <a-entity rotation="0 90 0">
+        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
+                  position="0 0.75 -8.4" scale="2 2 1">
+        </a-entity>
+      </a-entity>
+      <a-entity rotation="0 135 0">
+        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
+                  position="0 0.75 -8.4" scale="2 2 1">
+        </a-entity>
+      </a-entity>
+      <a-entity rotation="0 225 0">
+        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
+                  position="0 0.75 -8.4" scale="2 2 1">
+        </a-entity>
+      </a-entity>
+      <a-entity rotation="0 270 0">
+        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
+                  position="0 0.75 -8.4" scale="2 2 1">
+        </a-entity>
+      </a-entity>
+      <a-entity rotation="0 315 0">
+        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
+                  position="0 0.75 -8.4" scale="2 2 1">
+        </a-entity>
+      </a-entity>
+      
       
       <!-- 
       <a-entity gltf-model="#tv"
@@ -194,7 +229,6 @@
           rotation="0 180 0">
         </a-image>
       </a-entity>
-      Implementación de assets -->
 
       <a-entity gltf-model="#doorway"
         position="0 0 1.5"
@@ -203,10 +237,11 @@
         animation__click="property: rotation; from: 0 90 0; to: 360 -270 360; dur: 300; startEvents: click"
         sound="src: #sfx3; on: click"> 
       </a-entity>
+      
 
       <a-entity gltf-model="#table"
         position="3.379 -0.023 -2.361"
-        scale="2.149 1 1.500"
+        scale="1 1 1"
         rotation="0 0 0"> 
       </a-entity>
 
@@ -224,6 +259,7 @@
         animation__click="property: rotation; from: 0 90 0; to: 360 -270 360; dur: 300; startEvents: click"
         sound="src: #sfx2; on: click"> 
       </a-entity>
+      Implementación de assets -->
 
       <!---->
 
