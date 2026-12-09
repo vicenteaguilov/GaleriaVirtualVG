@@ -13,9 +13,9 @@
         AFRAME.registerComponent('tv-expo', {
           schema: {
             video: {type: "asset", default: ""},
-            description: {type: "string"},
             cover: {type: "asset", default: ""},
-            audio: {type: "audio", default: ""}
+            audio: {type: "audio", default: ""},
+            description: {type: "string"}
           },
           init: function () {
             var data = this.data      // Acceso a variables
@@ -23,9 +23,10 @@
 
             // TV
             var tv_model = document.createElement("a-entity");    // Entidad de la tele
-            tv_model.setAttribute("gltf-model", "#tv");           // Agrega el asset a la entidad
-            tv_model.setAttribute("rotation", "0 180 0");
+            tv_model.setAttribute("gltf-model", "#flat_screen");           // Agrega el asset a la entidad
+            tv_model.setAttribute("position", "-1.3 0.75 0.1");
             tv_model.setAttribute("sound", {src: data.audio, autoplay: true, refDistance: 3, rolloffFactor: 100, maxDistance: 115, volume: 0.2});
+            tv_model.setAttribute("scale", "1.6 1.6 1.6")
 
             // Video
             var video = document.createElement("a-video");       // Entidad del video
@@ -37,18 +38,19 @@
             var text = document.createElement("a-text");        // Entidad del texto
             text.setAttribute("id", "texto");
             text.setAttribute("value", data.description);
-            text.setAttribute("baseline", "bottom");
+            text.setAttribute("baseline", "top");
             text.setAttribute("align", "left");
-            text.setAttribute("width", "1.2");
-            text.setAttribute("position", "0.4 0.54 0");
+            text.setAttribute("width", "2.27");
+            text.setAttribute("position", "0.62 1.3 0.01");
+            text.setAttribute("color", "black");
             //text.setAttribute("visible", "false");
 
             // Cover image
             var cover = document.createElement("a-image");       // Entidad de la imagen de portada
             cover.setAttribute("id", "cover");
             cover.setAttribute("src", data.cover);
-            cover.setAttribute("position", "0 0.696 -0.01");
-            cover.setAttribute("scale", "0.648 0.3645 1");
+            cover.setAttribute("position", "1.7 1.95 0.01");
+            cover.setAttribute("scale", "2.2 1.1 1");
             //cover.setAttribute("visible", "false");
 
             this.el.appendChild(video);
@@ -67,19 +69,17 @@
       <a-assets>
         <a-asset-item id="silla" src="activos/silla.glb"> </a-asset-item>
         <a-asset-item id="tv" src="activos/tv.glb"> </a-asset-item>
+        <a-asset-item id="flat_screen" src="activos/flat_screen.glb"> </a-asset-item>
         <a-asset-item id="doorway" src="activos/doorway.glb"> </a-asset-item>
         <a-asset-item id="table" src="activos/table.glb"> </a-asset-item>
         <a-asset-item id="soda" src="activos/soda.glb"> </a-asset-item>
-        <a-asset-item id="cover" src="activos/crackpots.jpg"></a-asset-item>
-        <a-asset-item id="cover_c" src="activos/colorbound.jpg"></a-asset-item>
+        <a-asset-item id="crackpots_cover" src="activos/crackpots.jpg"></a-asset-item>
+        <a-asset-item id="colorbound_cover" src="activos/colorbound.jpg"></a-asset-item>
         <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" autoplay loop="true"> </video>
         <audio id="crackpots_audio" src="activos/crackpots_audio.mp3"></audio>
         <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" autoplay loop="true"> </video>
         <audio id="colorbound_audio" src="activos/colorbound_audio.mp3"></audio>
-        <audio id="sfx" src="activos/paw.mp3" preload="auto"></audio>
-        <audio id="sfx2" src="activos/paw_3.mp3" preload="auto"></audio>
-        <audio id="sfx3" src="activos/paw_full.mp3" preload="auto"></audio>
-        <audio id="sfx4" src="activos/paw_fullfull.mp3" preload="auto"></audio>
+        <audio id="pow_sfx" src="activos/pow.mp3" preload="auto"></audio>
       </a-assets>
       <!---->
 
@@ -94,7 +94,7 @@
       </a-entity>
 
       <!-- Suelo y paredes -->
-      <a-entity id="floor_and_walls" scale="7 1 7">
+      <a-entity id="floor_and_walls" scale="10 1 10">
 
         <!-- Entrada -->
         <a-plane position="0 0 2.414" rotation="-90 0 0" scale="1 2.414 1"> </a-plane>
@@ -121,135 +121,43 @@
 
       <!-- Implementación de assets -->
       <a-entity rotation="0 0 0">
-        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
-                  position="0 0.75 -8.4" scale="2 2 1">
-        </a-entity>
+        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
+                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
+                          position="0 0 -12.07"></a-entity>
       </a-entity>
       <a-entity rotation="0 45 0">
-        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
-                  position="0 0.75 -8.4" scale="2 2 1">
-        </a-entity>
+        <a-entity tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio;
+                          description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'"
+                          position="0 0 -12.07"></a-entity>
       </a-entity>
       <a-entity rotation="0 90 0">
-        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
-                  position="0 0.75 -8.4" scale="2 2 1">
-        </a-entity>
+        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
+                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
+                          position="0 0 -12.07"></a-entity>
       </a-entity>
       <a-entity rotation="0 135 0">
-        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
-                  position="0 0.75 -8.4" scale="2 2 1">
-        </a-entity>
+        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
+                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
+                          position="0 0 -12.07"></a-entity>
       </a-entity>
       <a-entity rotation="0 225 0">
-        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
-                  position="0 0.75 -8.4" scale="2 2 1">
-        </a-entity>
+        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
+                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
+                          position="0 0 -12.07"></a-entity>
       </a-entity>
       <a-entity rotation="0 270 0">
-        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
-                  position="0 0.75 -8.4" scale="2 2 1">
-        </a-entity>
+        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
+                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
+                          position="0 0 -12.07"></a-entity>
       </a-entity>
       <a-entity rotation="0 315 0">
-        <a-entity tv-expo="video: #colorbound_video; description: ''; cover: #cover_c; audio: #colorbound_audio"
-                  position="0 0.75 -8.4" scale="2 2 1">
-        </a-entity>
+        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
+                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
+                          position="0 0 -12.07"></a-entity>
       </a-entity>
       
       
       <!-- 
-      <a-entity gltf-model="#tv"
-        class="interactuable"
-        position="-2.5 0.302 -2"
-        scale="2 2 2"
-        rotation="0 180 0"
-        animation__enter="property: scale; to: 2.2 2.2 2.2; dur: 100; startEvents: mouseenter"
-        animation__leave="property: scale; to: 2 2 2; dur: 100; startEvents: mouseleave"
-        sound="src: #crackpots_audio; autoplay: true; refDistance: 3; rolloffFactor: 100; maxDistance: 115; volume: 0.2"
-        event-set__enter="_event: mouseenter; _target: #texto; visible: true"
-        event-set__enter2="_event: mouseenter; _target: #image; visible: true"
-        event-set__leave="_event: mouseleave; _target: #texto; visible: false"
-        event-set__leave2="_event: mouseleave; _target: #image; visible: false">
-        <a-video src="#crackpots_video"
-          position="0 0.262 -0.022"
-          scale="0.672 0.370 1"
-          rotation="0 180 0">
-        </a-video>
-        <a-text id="texto"
-          value="A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!"
-          baseline="bottom"
-          align="left"
-          rotation="0 180 0"
-          width="1.2"
-          position="-0.4 0.54 0"
-          visible="false">
-        </a-text>
-        <a-image id="image"
-          class="not_interactuable"
-          src="#cover"
-          visible="false"
-          position="0 0.696 -0.01"
-          scale="0.648 0.3645 1"
-          rotation="0 180 0">
-        </a-image>
-      </a-entity>
-
-      <a-entity gltf-model="#tv"
-        class="interactuable"
-        position="2.5 0.302 -2"
-        scale="2 2 2"
-        rotation="0 180 0"
-        animation__enter="property: scale; to: 2.2 2.2 2.2; dur: 100; startEvents: mouseenter"
-        animation__leave="property: scale; to: 2 2 2; dur: 100; startEvents: mouseleave"
-        sound="src: #colorbound_audio; autoplay: true; refDistance: 3; rolloffFactor: 100; maxDistance: 115; volume: 0.15"
-        event-set__enter="_event: mouseenter; _target: #texto_c; visible: true"
-        event-set__enter2="_event: mouseenter; _target: #image_c; visible: true"
-        event-set__leave="_event: mouseleave; _target: #texto_c; visible: false"
-        event-set__leave2="_event: mouseleave; _target: #image_c; visible: false">
-        <a-video src="#colorbound_video"
-          position="0 0.262 -0.022"
-          scale="0.672 0.370 1"
-          rotation="0 180 0">
-        </a-video>
-        <a-text id="texto_c"
-          value="In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles."
-          baseline="bottom"
-          align="left"
-          rotation="0 180 0"
-          width="1.2"
-          position="-0.4 0.54 0"
-          visible="false">
-        </a-text>
-        <a-image id="image_c"
-          class="not_interactuable"
-          src="#cover_c"
-          visible="false"
-          position="0 0.696 -0.01"
-          scale="0.648 0.3645 1"
-          rotation="0 180 0">
-        </a-image>
-      </a-entity>
-
-      <a-entity gltf-model="#doorway"
-        position="0 0 1.5"
-        scale="1.2 1 1.5"
-        rotation="0 90 0"
-        animation__click="property: rotation; from: 0 90 0; to: 360 -270 360; dur: 300; startEvents: click"
-        sound="src: #sfx3; on: click"> 
-      </a-entity>
-      
-
-      <a-entity gltf-model="#table"
-        position="3.379 -0.023 -2.361"
-        scale="1 1 1"
-        rotation="0 0 0"> 
-      </a-entity>
-
-      <a-entity gltf-model="#table"
-        position="-1.578 -0.023 -2.361"
-        scale="2.149 1 1.500"
-        rotation="0 0 0"> 
-      </a-entity>
 
       <a-entity gltf-model="#soda"
         class="interactuable"
@@ -257,7 +165,7 @@
         scale="0.3 0.3 0.3"
         rotation="0 90 0"
         animation__click="property: rotation; from: 0 90 0; to: 360 -270 360; dur: 300; startEvents: click"
-        sound="src: #sfx2; on: click"> 
+        sound="src: #pow_sfx; on: click"> 
       </a-entity>
       Implementación de assets -->
 
