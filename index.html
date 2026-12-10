@@ -67,19 +67,25 @@
 
       <!-- Declaración de assets-->
       <a-assets>
-        <a-asset-item id="silla" src="activos/silla.glb"> </a-asset-item>
         <a-asset-item id="tv" src="activos/tv.glb"> </a-asset-item>
         <a-asset-item id="flat_screen" src="activos/flat_screen.glb"> </a-asset-item>
         <a-asset-item id="doorway" src="activos/doorway.glb"> </a-asset-item>
         <a-asset-item id="table" src="activos/table.glb"> </a-asset-item>
         <a-asset-item id="soda" src="activos/soda.glb"> </a-asset-item>
-        <a-asset-item id="crackpots_cover" src="activos/crackpots.jpg"></a-asset-item>
-        <a-asset-item id="colorbound_cover" src="activos/colorbound.jpg"></a-asset-item>
-        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" autoplay loop="true"> </video>
-        <audio id="crackpots_audio" src="activos/crackpots_audio.mp3"></audio>
-        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" autoplay loop="true"> </video>
-        <audio id="colorbound_audio" src="activos/colorbound_audio.mp3"></audio>
         <audio id="pow_sfx" src="activos/pow.mp3" preload="auto"></audio>
+
+        <a-asset-item id="multiverse_cover" src="activos/multiverse_cover.jpg"></a-asset-item>
+        <video id="multiverse_video" src="activos/multiverse_video_720p.mp4" autoplay loop="true" muted></video>
+        <audio id="multiverse_audio" src="activos/multiverse_audio.mp3" autoplay loop="true"></audio>
+
+        <a-asset-item id="crackpots_cover" src="activos/crackpots_cover.jpg"></a-asset-item>
+        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" autoplay loop="true" muted></video>
+        <audio id="crackpots_audio" src="activos/crackpots_audio.mp3"></audio>
+
+        <a-asset-item id="colorbound_cover" src="activos/colorbound_cover.jpg"></a-asset-item>
+        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" autoplay loop="true" muted></video>
+        <audio id="colorbound_audio" src="activos/colorbound_audio.mp3"></audio>
+        
       </a-assets>
       <!---->
 
@@ -121,8 +127,8 @@
 
       <!-- Implementación de assets -->
       <a-entity rotation="0 0 0">
-        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
-                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
+        <a-entity tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+                          description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'"
                           position="0 0 -12.07"></a-entity>
       </a-entity>
       <a-entity rotation="0 45 0">
