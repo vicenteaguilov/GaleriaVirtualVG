@@ -7,13 +7,21 @@
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
   </head>
+  <button id="enter" style="position:fixed;inset:0;z-index:10;font-size:2rem">Entrar a la galería</button>
+  <script>
+    document.getElementById('enter').addEventListener('click', e => {
+      e.currentTarget.remove();
+      THREE.AudioContext.getContext().resume();
+      document.querySelectorAll('a-assets video').forEach(v => v.play());
+    });
+  </script>
   <body>
     <!-- Componente de televisores de exposición-->
      <script>
         AFRAME.registerComponent('tv-expo', {
           schema: {
-            video: {type: "asset", default: ""},
-            cover: {type: "asset", default: ""},
+            video: {type: "string", default: ""},
+            cover: {type: "string", default: ""},
             audio: {type: "audio", default: ""},
             volume: {default: 0.2},
             description: {type: "string"}
@@ -59,6 +67,14 @@
             this.el.appendChild(text);
             this.el.appendChild(cover);
             this.el.appendChild(tv_model);                        // Agrega la entidad de la tele a la entidad mayor
+
+            const vid = document.querySelector(data.video);   // data.video es "#multiverse_video", etc.
+            if (vid) {
+              vid.muted = true;
+              const start = () => vid.play().catch(() => {});
+              start();
+              window.addEventListener('click', start, { once: true });
+            }
           }
         });
         AFRAME.registerComponent('wall-collider', {
@@ -178,16 +194,16 @@
         <a-asset-item id="soda" src="activos/soda.glb"> </a-asset-item>
         <audio id="pow_sfx" src="activos/pow.mp3" preload="auto"></audio>
 
-        <a-asset-item id="multiverse_cover" src="activos/multiverse_cover.jpg"></a-asset-item>
-        <video id="multiverse_video" src="activos/multiverse_video_720p.mp4" autoplay loop="true" playsinline crossorigin="anonymous"></video>
+        <img id="multiverse_cover" src="activos/multiverse_cover.jpg"></img>
+        <video id="multiverse_video" src="activos/multiverse_video_720p.mp4" muted preload="auto" autoplay loop="true" playsinline crossorigin="anonymous"></video>
         <audio id="multiverse_audio" src="activos/multiverse_audio.mp3" autoplay loop="true"></audio>
 
-        <a-asset-item id="crackpots_cover" src="activos/crackpots_cover.jpg"></a-asset-item>
-        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" autoplay loop="true" playsinline crossorigin="anonymous"></video>
+        <img id="crackpots_cover" src="activos/crackpots_cover.jpg"></img>
+        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" muted preload="auto" autoplay loop="true" playsinline crossorigin="anonymous"></video>
         <audio id="crackpots_audio" src="activos/crackpots_audio.mp3"></audio>
 
-        <a-asset-item id="colorbound_cover" src="activos/colorbound_cover.jpg"></a-asset-item>
-        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" autoplay loop="true" playsinline crossorigin="anonymous"></video>
+        <img id="colorbound_cover" src="activos/colorbound_cover.jpg"></img>
+        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" muted preload="auto" autoplay loop="true" playsinline crossorigin="anonymous"></video>
         <audio id="colorbound_audio" src="activos/colorbound_audio.mp3"></audio>
         
       </a-assets>
@@ -225,6 +241,7 @@
           <a-box class="wall" position="0 1.5 0" rotation="0 0 0" scale="10 3 0.4"></a-box>
           <a-box class="wall" position="5.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
           <a-box class="wall" position="-5.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
+          <a-video position="0 0 1" src="#multiverse_video" scale="2 2 2"></a-video>
           <a-entity position="0 0 0.2" rotation="0 0 0"
                     tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
                             description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
