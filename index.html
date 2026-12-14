@@ -15,6 +15,7 @@
             video: {type: "asset", default: ""},
             cover: {type: "asset", default: ""},
             audio: {type: "audio", default: ""},
+            volume: {default: 0.2},
             description: {type: "string"}
           },
           init: function () {
@@ -25,8 +26,9 @@
             var tv_model = document.createElement("a-entity");    // Entidad de la tele
             tv_model.setAttribute("gltf-model", "#flat_screen");           // Agrega el asset a la entidad
             tv_model.setAttribute("position", "-1.3 0.75 0.1");
-            tv_model.setAttribute("sound", {src: data.audio, autoplay: true, loop: true, refDistance: 3, rolloffFactor: 100, maxDistance: 115, volume: 0.2});
+            tv_model.setAttribute("sound", {src: data.audio, autoplay: true, loop: true, refDistance: 3, rolloffFactor: 3, maxDistance: 5.5, distanceModel: "linear", volume: data.volume});
             tv_model.setAttribute("scale", "1.6 1.6 1.6")
+            tv_model.setAttribute("sound-occlusion", "");
 
             // Video
             var video = document.createElement("a-video");       // Entidad del video
@@ -59,7 +61,112 @@
             this.el.appendChild(tv_model);                        // Agrega la entidad de la tele a la entidad mayor
           }
         });
+        AFRAME.registerComponent('wall-collider', {
+          schema: { walls: { default: '.wall' }, radius: { default: 0.3 } },
+
+          init() {
+            this.boxes = [];
+            this.prev = new THREE.Vector3();
+            this.first = true;
+            this.el.sceneEl.addEventListener('loaded', () => {
+              this.el.sceneEl.object3D.updateMatrixWorld(true);
+              this.boxes = [...document.querySelectorAll(this.data.walls)]
+                .map(el => new THREE.Box3().setFromObject(el.object3D));
+            });
+          },
+
+          hits(x, z) {
+            const r = this.data.radius;
+            return this.boxes.some(b =>
+              x > b.min.x - r && x < b.max.x + r &&
+              z > b.min.z - r && z < b.max.z + r);
+          },
+
+          tick() {
+            const p = this.el.object3D.position;
+            if (this.first) { this.prev.copy(p); this.first = false; return; }
+
+            if (this.hits(p.x, p.z)) {
+              if (!this.hits(p.x, this.prev.z)) p.z = this.prev.z;        // resbala en X
+              else if (!this.hits(this.prev.x, p.z)) p.x = this.prev.x;   // resbala en Z
+              else { p.x = this.prev.x; p.z = this.prev.z; }              // esquina: se queda
+            }
+            this.prev.copy(p);
+          }
+        });
+        AFRAME.registerComponent('sound-occlusion', {
+          schema: {
+            walls: { default: '.wall' },
+            muffledFreq: { default: 500 },     // corte del pasa-bajos cuando está tapado
+            muffledGain: { default: 0.05 },    // 0 = silencio total tras la pared
+            offset: { default: 0.4 },          // cuánto adelanta el punto de destino respecto al modelo
+            checkDistance: { default: 40 },    // más lejos que esto no se chequea (ajústalo a lo que realmente se oye)
+            interval: { default: 120 }
+          },
+
+          init() {
+            this.raycaster = new THREE.Raycaster();
+            this.from = new THREE.Vector3();
+            this.to = new THREE.Vector3();
+            this.dir = new THREE.Vector3();
+            this.fwd = new THREE.Vector3();
+            this.walls = [];
+            this.last = Math.random() * this.data.interval;   // desfasa las teles para no tirar todos los rayos juntos
+            this.filtersReady = false;
+
+            this.el.sceneEl.addEventListener('loaded', () => {
+              this.walls = [...document.querySelectorAll(this.data.walls)].map(e => e.object3D);
+            });
+          },
+
+          applyFilters() {
+            const pool = this.el.getObject3D('sound');
+            if (!pool || !pool.children.length) return false;
+
+            if (!this.lowpass) {
+              const ctx = pool.children[0].context;
+              this.lowpass = ctx.createBiquadFilter();
+              this.lowpass.type = 'lowpass';
+              this.lowpass.frequency.value = 22000;
+              this.occGain = ctx.createGain();
+            }
+            pool.children.forEach(a => {
+              if (a.filters[0] !== this.lowpass) a.setFilters([this.lowpass, this.occGain]);
+            });
+            this.ctx = pool.children[0].context;
+            return true;
+          },
+
+          tick(time) {
+            if (time - this.last < this.data.interval) return;
+            this.last = time;
+            if (!this.applyFilters()) return;
+
+            const cam = this.el.sceneEl.camera;
+            if (!cam) return;
+            cam.getWorldPosition(this.from);
+            this.el.object3D.getWorldPosition(this.to);
+
+            if (this.from.distanceTo(this.to) > this.data.checkDistance) return;
+
+            // empuja el destino hacia donde mira la tele, para que no quede dentro del grosor de la pared
+            this.el.object3D.getWorldDirection(this.fwd);
+            this.to.addScaledVector(this.fwd, this.data.offset);
+
+            this.dir.subVectors(this.to, this.from);
+            const dist = this.dir.length();
+            this.raycaster.set(this.from, this.dir.normalize());
+            this.raycaster.far = dist;
+
+            const blocked = this.raycaster.intersectObjects(this.walls, true).length > 0;
+
+            const t = this.ctx.currentTime;
+            this.lowpass.frequency.setTargetAtTime(blocked ? this.data.muffledFreq : 22000, t, 0.05);
+            this.occGain.gain.setTargetAtTime(blocked ? this.data.muffledGain : 1, t, 0.05);
+          }
+        });
      </script>
+     
     <a-scene>
 
       <!-- Declaración de assets-->
@@ -72,48 +179,37 @@
         <audio id="pow_sfx" src="activos/pow.mp3" preload="auto"></audio>
 
         <a-asset-item id="multiverse_cover" src="activos/multiverse_cover.jpg"></a-asset-item>
-        <video id="multiverse_video" src="activos/multiverse_video_720p.mp4" autoplay loop="true" muted></video>
+        <video id="multiverse_video" src="activos/multiverse_video_720p.mp4" autoplay loop="true" playsinline crossorigin="anonymous"></video>
         <audio id="multiverse_audio" src="activos/multiverse_audio.mp3" autoplay loop="true"></audio>
 
         <a-asset-item id="crackpots_cover" src="activos/crackpots_cover.jpg"></a-asset-item>
-        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" autoplay loop="true" muted></video>
+        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" autoplay loop="true" playsinline crossorigin="anonymous"></video>
         <audio id="crackpots_audio" src="activos/crackpots_audio.mp3"></audio>
 
         <a-asset-item id="colorbound_cover" src="activos/colorbound_cover.jpg"></a-asset-item>
-        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" autoplay loop="true" muted></video>
+        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" autoplay loop="true" playsinline crossorigin="anonymous"></video>
         <audio id="colorbound_audio" src="activos/colorbound_audio.mp3"></audio>
         
       </a-assets>
       <!---->
 
       <!-- Mundo base-->
-      <a-entity camera="fov: 60"
-        look-controls
-        wasd-controls
-        position="0 1 6">
-      </a-entity>
-
-      <a-entity raycaster="objects: .interactuable" cursor="rayOrigin: mouse">
-      </a-entity>
+      <a-entity camera="fov: 60" look-controls wasd-controls position="0 1 0" wall-collider></a-entity>
+      <a-entity raycaster="objects: .interactuable" cursor="rayOrigin: mouse"></a-entity>
 
       <!-- Suelo y paredes -->
-      <a-entity id="floor_and_walls" scale="10 1 10">
+      <a-entity id="floor_and_walls" scale="1 1 1">
 
         <!-- Entrada -->
-        <a-plane position="0 0 2.414" rotation="-90 0 0" scale="1 2.414 1"> </a-plane>
-        <!-- Segmentos de suelo -->
-        <a-plane position="0 0 0" rotation="-90 0 0" scale="1 2.414 1"></a-plane>
-        <a-plane position="0 0 0" rotation="-90 45 0" scale="1 2.414 1"></a-plane>
-        <a-plane position="0 0 0" rotation="-90 90 0" scale="1 2.414 1"></a-plane>
-        <a-plane position="0 0 0" rotation="-90 135 0" scale="1 2.414 1"></a-plane>
+        <a-plane position="0 0 0" rotation="-90 0 0" scale="4 8 1"> </a-plane>
+        <!-- Suelo -->
+        <a-plane position="0 0 -19" rotation="-90 0 0" scale="30 30 1"></a-plane>
         <!-- Paredes -->
-        <a-entity rotation="0 0 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
-        <a-entity rotation="0 45 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
-        <a-entity rotation="0 90 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
-        <a-entity rotation="0 135 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
-        <a-entity rotation="0 225 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
-        <a-entity rotation="0 270 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
-        <a-entity rotation="0 315 0"><a-box position="0 1.5 -1.207" rotation="0 0 0" scale="1 3 0.00000001"></a-box></a-entity>
+        <a-box class="wall" position="8.5 1.5 -4.2" rotation="0 0 0" scale="13 3 0.4"></a-box>
+        <a-box class="wall" position="-8.5 1.5 -4.2" rotation="0 0 0" scale="13 3 0.4"></a-box>
+        <a-box class="wall" position="0 1.5 -34.2" rotation="0 0 0" scale="30 3 0.4"></a-box>
+        <a-box class="wall" position="-14.8 1.5 -19.2" rotation="0 90 0" scale="30 3 0.4"></a-box>
+        <a-box class="wall" position="14.8 1.5 -19.2" rotation="0 90 0" scale="30 3 0.4"></a-box>
 
       </a-entity>
       
@@ -121,6 +217,58 @@
       </a-sky>
 
       <!-- Implementación de assets -->
+
+      <!-- Bloque central -->
+      <a-entity position="0 0 -23">
+          <a-box class="wall" position="0 1.5 0" rotation="0 0 0" scale="10 3 0.4"></a-box>
+          <a-box class="wall" position="5.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
+          <a-box class="wall" position="-5.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
+          <a-entity position="0 0 0.2" rotation="0 0 0"
+                    tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+                            description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+          </a-entity>
+          <a-entity position="0 0 -0.2" rotation="0 180 0"
+                    tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+                            description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+          </a-entity>
+          <a-entity position="5.4 0 3.9" rotation="0 90 0"
+                    tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio;
+                            description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'">
+          </a-entity>
+          <a-entity position="-5.4 0 3.7" rotation="0 -90 0"
+                    tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.1;
+                            description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'">
+          </a-entity>
+      </a-entity>
+      <!-- Pared izquierda -->
+      <a-entity position="-14.6 0 -12.7" rotation="0 90 0"
+                tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio;
+                        description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'">
+      </a-entity>
+      <a-entity position="-14.6 0 -25.7" rotation="0 90 0"
+                tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio;
+                        description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'">
+      </a-entity>
+      <!-- Pared derecha -->
+      <a-entity position="14.6 0 -12.7" rotation="0 -90 0"
+                tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.1;
+                        description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'">
+      </a-entity>
+      <a-entity position="14.6 0 -25.7" rotation="0 -90 0"
+                tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.1;
+                        description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'">
+      </a-entity>
+      <!-- Pared de al fondo -->
+      <a-entity position="-6.5 0 -34" rotation="0 0 0"
+                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+      </a-entity>
+      <a-entity position="6.5 0 -34" rotation="0 0 0"
+                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+      </a-entity>
+
+      <!--
       <a-entity rotation="0 0 0">
         <a-entity tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
                           description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'"
@@ -131,11 +279,7 @@
                           description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'"
                           position="0 0 -12.07"></a-entity>
       </a-entity>
-      <a-entity rotation="0 90 0">
-        <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
-                          description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
-                          position="0 0 -12.07"></a-entity>
-      </a-entity>
+      
       <a-entity rotation="0 135 0">
         <a-entity tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio;
                           description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
@@ -156,6 +300,7 @@
                           description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'"
                           position="0 0 -12.07"></a-entity>
       </a-entity>
+      -->
       
       
       <!-- 
