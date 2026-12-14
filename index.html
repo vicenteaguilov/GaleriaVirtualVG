@@ -201,12 +201,14 @@
       <a-entity id="floor_and_walls" scale="1 1 1">
 
         <!-- Entrada -->
-        <a-plane position="0 0 0" rotation="-90 0 0" scale="4 8 1"> </a-plane>
+        <a-plane position="0 0 2" rotation="-90 0 0" scale="6 12 1"> </a-plane>
         <!-- Suelo -->
         <a-plane position="0 0 -19" rotation="-90 0 0" scale="30 30 1"></a-plane>
         <!-- Paredes -->
-        <a-box class="wall" position="8.5 1.5 -4.2" rotation="0 0 0" scale="13 3 0.4"></a-box>
-        <a-box class="wall" position="-8.5 1.5 -4.2" rotation="0 0 0" scale="13 3 0.4"></a-box>
+        <a-box class="wall" position="8.9 1.5 -4.2" rotation="0 0 0" scale="12.2 3 0.4"></a-box>
+        <a-box class="wall" position="-8.9 1.5 -4.2" rotation="0 0 0" scale="12.2 3 0.4"></a-box>
+        <a-box class="wall" position="-3 1.5 2" rotation="0 90 0" scale="12 3 0.4"></a-box>
+        <a-box class="wall" position="3 1.5 2" rotation="0 90 0" scale="12 3 0.4"></a-box>
         <a-box class="wall" position="0 1.5 -34.2" rotation="0 0 0" scale="30 3 0.4"></a-box>
         <a-box class="wall" position="-14.8 1.5 -19.2" rotation="0 90 0" scale="30 3 0.4"></a-box>
         <a-box class="wall" position="14.8 1.5 -19.2" rotation="0 90 0" scale="30 3 0.4"></a-box>
@@ -264,6 +266,15 @@
                         description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
       </a-entity>
       <a-entity position="6.5 0 -34" rotation="0 0 0"
+                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+      </a-entity>
+      <!-- Paredes de la entrada -->
+      <a-entity position="9 0 -4.4" rotation="0 180 0"
+                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+      </a-entity>
+      <a-entity position="-9 0 -4.4" rotation="0 180 0"
                 tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
                         description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
       </a-entity>
