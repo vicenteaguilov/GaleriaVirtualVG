@@ -8,7 +8,9 @@
     <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
   </head>
 
-  <!-- AVISO: Siguientes código de botón inicial fue hecho por Claude, sin autoría mía -->
+  <!-- AVISO: El siguiente código de botón inicial fue hecho por Claude, sin autoría mía -->
+  <!-- Este botón es una parte de la solución que me dio para que el audio y los videos se mantengan sincronizados, así que
+       este código venía con él y no fue hecho por mí -->
   <button id="enter" style="position:fixed;inset:0;z-index:10;font-size:2rem">Entrar a la galería</button>
   <script>
     document.getElementById('enter').addEventListener('click', e => {
@@ -18,7 +20,7 @@
     });
   </script>
   <!-- Hasta aquí llega el código hecho por Claude -->
-   
+
   <body>
     <!-- Componente de televisores de exposición-->
      <script>
@@ -75,11 +77,12 @@
           }
         });
 
-        /* ------ AVISO: Siguientes dos scripts hechos por Claude, sin autoría mía ------ */
+        /* ------ AVISO: Siguientes tres componentes hechos por Claude, sin autoría mía ------ */
 
         /* Fue necesario para resolver detalles demasiado técnicos que se salían de mis capacidades en el tiempo disponible.
-           Los siguientes scripts funcionan principalmente para que las paredes tengan colisiones, y que los videos no se
-           escuchen a través de ellas (cosa de no superponer el audio de dos videos a los lados de una misma pared). */
+           Los siguientes componentes funcionan principalmente para que las paredes tengan colisiones, que los videos no se
+           escuchen a través de ellas (cosa de no superponer el audio de dos videos a los lados de una misma pared),
+           y que el audio se mantenga sincronizado con los videos. */
 
         AFRAME.registerComponent('wall-collider', {
           schema: { walls: { default: '.wall' }, radius: { default: 0.3 } },
@@ -232,6 +235,8 @@
         <a-asset-item id="table" src="activos/table.glb"> </a-asset-item>
         <a-asset-item id="soda" src="activos/soda.glb"> </a-asset-item>
         <audio id="pow_sfx" src="activos/pow.mp3" preload="auto"></audio>
+        <img id="texture1" src="activos/texture1.png"></img>
+        <img id="floor" src="activos/floor.png"></img>
 
         <!-- What Lies in the Multiverse -->
         <img id="multiverse_cover" src="activos/multiverse_cover.jpg"></img>
@@ -247,21 +252,66 @@
         <img id="colorbound_cover" src="activos/colorbound_cover.jpg"></img>
         <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
         <audio id="colorbound_audio" src="activos/colorbound_audio.mp3" preload="auto"></audio>
+
+        <!-- Bubblegum Galaxy -->
+        <img id="bubblegum_cover" src="activos/bubblegum_cover.jpg"></img>
+        <video id="bubblegum_video" src="activos/bubblegum_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="bubblegum_audio" src="activos/bubblegum_audio.mp3" preload="auto"></audio>
+
+        <!-- The Eightfold Path -->
+        <img id="eightfold_cover" src="activos/eightfold_cover.jpg"></img>
+        <video id="eightfold_video" src="activos/eightfold_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="eightfold_audio" src="activos/eightfold_audio.mp3" preload="auto"></audio>
+
+        <!-- JanKenUP! -->
+        <img id="jankenup_cover" src="activos/jankenup_cover.jpg"></img>
+        <video id="jankenup_video" src="activos/jankenup_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="jankenup_audio" src="activos/jankenup_audio.mp3" preload="auto"></audio>
+
+        <!-- Long Gone Days -->
+        <img id="longgonedays_cover" src="activos/longgonedays_cover.jpg"></img>
+        <video id="longgonedays_video" src="activos/longgonedays_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="longgonedays_audio" src="activos/longgonedays_audio.mp3" preload="auto"></audio>
+
+        <!-- ProtoCorgi -->
+        <img id="protocorgi_cover" src="activos/protocorgi_cover.jpg"></img>
+        <video id="protocorgi_video" src="activos/protocorgi_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="protocorgi_audio" src="activos/protocorgi_audio.mp3" preload="auto"></audio>
+
+        <!-- The Mound: Omen of Cthulhu -->
+        <img id="themound_cover" src="activos/themound_cover.jpg"></img>
+        <video id="themound_video" src="activos/themound_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="themound_audio" src="activos/themound_audio.mp3" preload="auto"></audio>
+
+        <!-- Tormented Souls -->
+        <img id="tormentedsouls_cover" src="activos/tormentedsouls_cover.jpg"></img>
+        <video id="tormentedsouls_video" src="activos/tormentedsouls_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="tormentedsouls_audio" src="activos/tormentedsouls_audio.mp3" preload="auto"></audio>
+
+        <!-- The Trolley Solution -->
+        <img id="trolley_cover" src="activos/trolley_cover.jpg"></img>
+        <video id="trolley_video" src="activos/trolley_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="trolley_audio" src="activos/trolley_audio.mp3" preload="auto"></audio>
+
+        <!-- Unlinked Mask -->
+        <img id="unlinked_cover" src="activos/unlinked_cover.jpg"></img>
+        <video id="unlinked_video" src="activos/unlinked_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="unlinked_audio" src="activos/unlinked_audio.mp3" preload="auto"></audio>
         
       </a-assets>
       <!---->
 
       <!-- Mundo base-->
-      <a-entity camera="fov: 60" look-controls wasd-controls position="0 1 0" wall-collider></a-entity>
+      <a-entity camera="fov: 60" look-controls wasd-controls="acceleration: 23" position="0 1.28 0" wall-collider></a-entity>
       <a-entity raycaster="objects: .interactuable" cursor="rayOrigin: mouse"></a-entity>
       <a-sky color="#222D62"></a-sky>
 
       <!-- Suelo y paredes -->
       <a-entity id="floor_and_walls" scale="1 1 1">
         <!-- Entrada -->
-        <a-plane position="0 0 2" rotation="-90 0 0" scale="6 12 1"> </a-plane>
+        <!-- <a-plane position="0 0 2" rotation="-90 0 0" scale="6 12 1" material="src: #floor; repeat: 10 10; shader: flat"> </a-plane> -->
         <!-- Suelo -->
-        <a-plane position="0 0 -19" rotation="-90 0 0" scale="30 30 1"></a-plane>
+        <a-plane position="0 0 -17" rotation="-90 0 0" scale="50 50 1" material="src: #floor; repeat: 10 10; shader: flat"></a-plane>
         <!-- Paredes -->
         <a-box class="wall" position="8.9 1.5 -4.2" rotation="0 0 0" scale="12.2 3 0.4"></a-box>
         <a-box class="wall" position="-8.9 1.5 -4.2" rotation="0 0 0" scale="12.2 3 0.4"></a-box>
@@ -277,65 +327,66 @@
 
       <!-- Bloque central -->
       <a-entity position="0 0 -23">
-          <a-box class="wall" position="0 1.5 0" rotation="0 0 0" scale="10 3 0.4"></a-box>
-          <a-box class="wall" position="5.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
-          <a-box class="wall" position="-5.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
-          <a-entity position="0 0 0.2" rotation="0 0 0"
-                    tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
+          <a-box class="wall" position="0 1.5 7.6" rotation="0 0 0" scale="8 3 0.4"></a-box>
+          <a-box class="wall" position="4.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
+          <a-box class="wall" position="-4.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
+          <a-box class="wall" position="0 1.5 0" rotation="0 0 0" scale="8 3 0.4"></a-box>
+          <a-entity position="0 0 7.8" rotation="0 0 0"
+                    tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio; volume: 0.22;
                             description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
           </a-entity>
           <a-entity position="0 0 -0.2" rotation="0 180 0"
-                    tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
-                            description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+                    tv-expo="video: #longgonedays_video; cover: #longgonedays_cover; audio: #longgonedays_audio; volume: 0.3;
+                            description: 'A modern-day JRPG that imagines a world of war. Overcome language barriers, forge unlikely friendships, and find hope amidst conflict.'">
           </a-entity>
-          <a-entity position="5.4 0 3.9" rotation="0 90 0"
-                    tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio;
-                            description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'">
+          <a-entity position="4.4 0 3.9" rotation="0 90 0"
+                    tv-expo="video: #trolley_video; cover: #trolley_cover; audio: #trolley_audio;
+                            description: 'The Trolley Solution is a compilation of point-and-click minigames based on the famous thought experiment originally proposed by Philippa Foot.'">
           </a-entity>
-          <a-entity position="-5.4 0 3.7" rotation="0 -90 0"
-                    tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.1;
-                            description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'">
+          <a-entity position="-4.4 0 3.7" rotation="0 -90 0"
+                    tv-expo="video: #bubblegum_video; cover: #bubblegum_cover; audio: #bubblegum_audio;
+                            description: 'Bubblegum Galaxy is a cozy narrative building game about rebuilding the galaxy tile by tile. Discover and design new planets, complete missions, explore your office and befriend your co-workers... all while trying to find out who deleted the galaxy!'">
           </a-entity>
       </a-entity>
 
       <!-- Pared izquierda -->
       <a-entity position="-14.6 0 -12.7" rotation="0 90 0"
-                tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio;
+                tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio; volume: 0.16;
                         description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'">
       </a-entity>
       <a-entity position="-14.6 0 -25.7" rotation="0 90 0"
-                tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio;
-                        description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'">
+                tv-expo="video: #jankenup_video; cover: #jankenup_cover; audio: #jankenup_audio; volume: 0.12;
+                        description: 'How far can you go up? Play rock, paper, and scissors while riding an elevator with no maximum floor.'">
       </a-entity>
 
       <!-- Pared derecha -->
       <a-entity position="14.6 0 -12.7" rotation="0 -90 0"
-                tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.1;
+                tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.12;
                         description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'">
       </a-entity>
       <a-entity position="14.6 0 -25.7" rotation="0 -90 0"
-                tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.1;
-                        description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'">
+                tv-expo="video: #eightfold_video; cover: #eightfold_cover; audio: #eightfold_audio; volume: 0.15;
+                        description: 'The path of a Buddhist monk is a path of enlightenment. Find your way through the mystical forest, encounter beautiful creatures, magical places, evil spirits and puzzling challenges that will test if you have what it takes to become a buddha.'">
       </a-entity>
 
       <!-- Pared de al fondo -->
       <a-entity position="-6.5 0 -34" rotation="0 0 0"
-                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
-                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+                tv-expo="video: #themound_video; cover: #themound_cover; audio: #themound_audio; volume: 0.14;
+                        description: 'In up to four player co-op, form a group of explorers searching for treasure. In this cursed jungle, danger is everywhere and monstrous creatures alter reality. Stay clear-headed and tame the jungle before it devours you…'">
       </a-entity>
       <a-entity position="6.5 0 -34" rotation="0 0 0"
-                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
-                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+                tv-expo="video: #tormentedsouls_video; cover: #tormentedsouls_cover; audio: #tormentedsouls_audio; volume: 0.1;
+                        description: 'Classic survival horror is back! Inspired by the original Resident Evil and Alone in the Dark series, Tormented Souls modernises with a fresh twist on the fixed perspective adventure - as Caroline Walker investigates the mysterious disappearance of twin girls in a terrifying mansion-turned-hospital.'">
       </a-entity>
 
       <!-- Paredes de la entrada -->
       <a-entity position="9 0 -4.4" rotation="0 180 0"
-                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
-                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+                tv-expo="video: #protocorgi_video; cover: #protocorgi_cover; audio: #protocorgi_audio; volume: 0.12;
+                        description: 'Get ready to Bark’em Up! Play as Bullet, a C³ class (Cute Cybernetic Corgi) pup on his quest to save his owner, a brilliant scientist kidnapped by an alien race that wants to rule the galaxy. ProtoCorgi is a retro pixel art shoot’em up with a strong arcade feel!'">
       </a-entity>
       <a-entity position="-9 0 -4.4" rotation="0 180 0"
-                tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio;
-                        description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
+                tv-expo="video: #unlinked_video; cover: #unlinked_cover; audio: #unlinked_audio; volume: 0.15;
+                        description: 'Unlinked Mask is a videogame inspired by the Game Boy but with touches of elevated difficulty. Viewer has been called by the gods to enter the People's Lands, lead his way and overcome the challenges!'">
       </a-entity>
 
     </a-scene>
