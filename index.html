@@ -7,20 +7,6 @@
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
   </head>
-
-  <!-- AVISO: El siguiente código de botón inicial fue hecho por Claude, sin autoría mía -->
-  <!-- Este botón es una parte de la solución que me dio para que el audio y los videos se mantengan sincronizados, así que
-       este código venía con él y no fue hecho por mí -->
-  <button id="enter" style="position:fixed;inset:0;z-index:10;font-size:2rem">Entrar a la galería</button>
-  <script>
-    document.getElementById('enter').addEventListener('click', e => {
-      e.currentTarget.remove();
-      THREE.AudioContext.getContext().resume();
-      document.querySelector('a-scene').components['av-sync'].start();
-    });
-  </script>
-  <!-- Hasta aquí llega el código hecho por Claude -->
-
   <body>
     <!-- Componente de televisores de exposición-->
      <script>
@@ -226,6 +212,26 @@
     </script>
      
     <a-scene av-sync>
+
+      <!-- AVISO: El siguiente código de botón inicial fue hecho por Claude, sin autoría mía -->
+      <!-- Este botón es una parte de la solución que me dio para que el audio y los videos se mantengan sincronizados, así que
+          este código venía con él y no fue hecho por mí -->
+      <button id="enter" style="position:fixed;inset:0;z-index:10;font-size:2rem">Entrar a la galería</button>
+      <script>
+        document.getElementById('enter').addEventListener('click', e => {
+          const scene = document.querySelector('a-scene');
+          const sync = scene && scene.components['av-sync'];
+          if (!sync) {
+            console.error('av-sync no está activo', { registrado: !!AFRAME.components['av-sync'] });
+            return;
+          }
+          e.currentTarget.remove();
+          THREE.AudioContext.getContext().resume();
+          sync.start();
+        });
+      </script>
+      <!-- Hasta aquí llega lo hecho por Claude -->
+       
 
       <!-- Declaración de assets-->
       <a-assets>
