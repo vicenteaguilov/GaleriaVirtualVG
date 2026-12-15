@@ -7,6 +7,18 @@
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
   </head>
+
+  <!-- AVISO: Siguientes código de botón inicial fue hecho por Claude, sin autoría mía -->
+  <button id="enter" style="position:fixed;inset:0;z-index:10;font-size:2rem">Entrar a la galería</button>
+  <script>
+    document.getElementById('enter').addEventListener('click', e => {
+      e.currentTarget.remove();
+      THREE.AudioContext.getContext().resume();
+      document.querySelector('a-scene').components['av-sync'].start();
+    });
+  </script>
+  <!-- Hasta aquí llega el código hecho por Claude -->
+   
   <body>
     <!-- Componente de televisores de exposición-->
      <script>
@@ -26,9 +38,10 @@
             var tv_model = document.createElement("a-entity");    // Entidad de la tele
             tv_model.setAttribute("gltf-model", "#flat_screen");           // Agrega el asset a la entidad
             tv_model.setAttribute("position", "-1.3 0.75 0.132");
-            tv_model.setAttribute("sound", {src: data.audio, autoplay: true, loop: true, refDistance: 3, rolloffFactor: 3, maxDistance: 5.5, distanceModel: "linear", volume: data.volume});
+            tv_model.setAttribute("sound", {src: data.audio, autoplay: false, loop: true, refDistance: 3, rolloffFactor: 3, maxDistance: 5.5, distanceModel: "linear", volume: data.volume});
             tv_model.setAttribute("scale", "1.6 1.6 1.6");
             tv_model.setAttribute("sound-occlusion", "");
+            tv_model.setAttribute("data-video", data.video);
 
             // Video
             var video = document.createElement("a-video");       // Entidad del video
@@ -59,14 +72,6 @@
             this.el.appendChild(text);
             this.el.appendChild(cover);
             this.el.appendChild(tv_model);                        // Agrega la entidad de la tele a la entidad mayor
-
-            const vid = document.querySelector(data.video);   // data.video es "#multiverse_video", etc.
-            if (vid) {
-              vid.muted = true;
-              const start = () => vid.play().catch(() => {});
-              start();
-              window.addEventListener('click', start, { once: true });
-            }
           }
         });
 
@@ -180,10 +185,44 @@
             this.occGain.gain.setTargetAtTime(blocked ? this.data.muffledGain : 1, t, 0.05);
           }
         });
+        AFRAME.registerComponent('av-sync', {
+          init() {
+            this.prev = {};
+            this.running = false;
+          },
+
+          playSounds(videoSel) {
+            document.querySelectorAll(`[data-video="${videoSel}"]`).forEach(e => {
+              const s = e.components.sound;
+              if (!s) return;
+              s.stopSound();
+              s.playSound();
+            });
+          },
+
+          start() {
+            this.running = true;
+            document.querySelectorAll('a-assets video').forEach(v => {
+              v.currentTime = 0;
+              v.play();
+              this.prev[v.id] = 0;
+              this.playSounds('#' + v.id);
+            });
+          },
+
+          tick() {
+            if (!this.running) return;
+            document.querySelectorAll('a-assets video').forEach(v => {
+              // si el tiempo retrocede, el video dio la vuelta: reinicia sus audios
+              if (v.currentTime < this.prev[v.id] - 0.5) this.playSounds('#' + v.id);
+              this.prev[v.id] = v.currentTime;
+            });
+          }
+        });
         /* ------ Hasta aquí llega lo hecho por Claude ------ */
-     </script>
+    </script>
      
-    <a-scene>
+    <a-scene av-sync>
 
       <!-- Declaración de assets-->
       <a-assets>
@@ -196,18 +235,18 @@
 
         <!-- What Lies in the Multiverse -->
         <img id="multiverse_cover" src="activos/multiverse_cover.jpg"></img>
-        <video id="multiverse_video" src="activos/multiverse_video_720p.mp4" muted preload="auto" autoplay loop="true" playsinline crossorigin="anonymous"></video>
-        <audio id="multiverse_audio" src="activos/multiverse_audio.mp3"></audio>
+        <video id="multiverse_video" src="activos/multiverse_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="multiverse_audio" src="activos/multiverse_audio.mp3" preload="auto"></audio>
 
         <!-- The Amazing Crackpots Club! -->
         <img id="crackpots_cover" src="activos/crackpots_cover.jpg"></img>
-        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" muted preload="auto" autoplay loop="true" playsinline crossorigin="anonymous"></video>
-        <audio id="crackpots_audio" src="activos/crackpots_audio.mp3"></audio>
+        <video id="crackpots_video" src="activos/crackpots_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="crackpots_audio" src="activos/crackpots_audio.mp3" preload="auto"></audio>
 
         <!-- Colorbound -->
         <img id="colorbound_cover" src="activos/colorbound_cover.jpg"></img>
-        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" muted preload="auto" autoplay loop="true" playsinline crossorigin="anonymous"></video>
-        <audio id="colorbound_audio" src="activos/colorbound_audio.mp3"></audio>
+        <video id="colorbound_video" src="activos/colorbound_video_720p.mp4" muted preload="auto" loop="true" playsinline crossorigin="anonymous"></video>
+        <audio id="colorbound_audio" src="activos/colorbound_audio.mp3" preload="auto"></audio>
         
       </a-assets>
       <!---->
