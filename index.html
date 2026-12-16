@@ -25,7 +25,7 @@
             // TV
             var tv_model = document.createElement("a-entity");    // Entidad de la tele
             tv_model.setAttribute("gltf-model", "#flat_screen");           // Agrega el asset a la entidad
-            tv_model.setAttribute("position", "-1.3 0.75 0.132");
+            tv_model.setAttribute("position", "-1.45 0.75 0.132");
             tv_model.setAttribute("sound", {src: data.audio, autoplay: false, loop: true, refDistance: 3, rolloffFactor: 3, maxDistance: 5.5, distanceModel: "linear", volume: data.volume});
             tv_model.setAttribute("scale", "1.6 1.6 1.6");
             tv_model.setAttribute("sound-occlusion", "");
@@ -34,7 +34,7 @@
             // Video
             var video = document.createElement("a-video");       // Entidad del video
             video.setAttribute("src", data.video);
-            video.setAttribute("position", "-1.3 1.410 0.135");
+            video.setAttribute("position", "-1.45 1.410 0.135");
             video.setAttribute("scale", "2.25 1.265 1");
 
             // Texto
@@ -44,7 +44,7 @@
             text.setAttribute("baseline", "top");
             text.setAttribute("align", "left");
             text.setAttribute("width", "2.27");
-            text.setAttribute("position", "0.62 1.3 0.01");
+            text.setAttribute("position", "0.47 1.3 0.01");
             text.setAttribute("color", "black");
             //text.setAttribute("visible", "false");
 
@@ -52,7 +52,7 @@
             var cover = document.createElement("a-image");       // Entidad de la imagen de portada
             cover.setAttribute("id", "cover");
             cover.setAttribute("src", data.cover);
-            cover.setAttribute("position", "1.7 1.95 0.01");
+            cover.setAttribute("position", "1.55 1.95 0.01");
             cover.setAttribute("scale", "2.2 1.1 1");
             //cover.setAttribute("visible", "false");
 
@@ -216,6 +216,7 @@
       <!-- AVISO: El siguiente código de botón inicial fue hecho por Claude, sin autoría mía -->
       <!-- Este botón es una parte de la solución que me dio para que el audio y los videos se mantengan sincronizados, así que
           este código venía con él y no fue hecho por mí -->
+      <!--
       <button id="enter" style="position:fixed;inset:0;z-index:10;font-size:2rem">Entrar a la galería</button>
       <script>
         document.getElementById('enter').addEventListener('click', e => {
@@ -230,6 +231,7 @@
           sync.start();
         });
       </script>
+      -->
       <!-- Hasta aquí llega lo hecho por Claude -->
        
 
@@ -319,78 +321,97 @@
         <!-- Suelo -->
         <a-plane position="0 0 -17" rotation="-90 0 0" scale="50 50 1" material="src: #floor; repeat: 10 10; shader: flat"></a-plane>
         <!-- Paredes -->
-        <a-box class="wall" position="8.9 1.5 -4.2" rotation="0 0 0" scale="12.2 3 0.4"></a-box>
-        <a-box class="wall" position="-8.9 1.5 -4.2" rotation="0 0 0" scale="12.2 3 0.4"></a-box>
-        <a-box class="wall" position="-3 1.5 2" rotation="0 90 0" scale="12 3 0.4"></a-box>
-        <a-box class="wall" position="3 1.5 2" rotation="0 90 0" scale="12 3 0.4"></a-box>
-        <a-box class="wall" position="0 1.5 -34.2" rotation="0 0 0" scale="30 3 0.4"></a-box>
-        <a-box class="wall" position="-14.8 1.5 -19.2" rotation="0 90 0" scale="30 3 0.4"></a-box>
-        <a-box class="wall" position="14.8 1.5 -19.2" rotation="0 90 0" scale="30 3 0.4"></a-box>
+        <a-box class="wall" position="15 1.75 -21" rotation="0 90 0" scale="30 3.5 0.4"></a-box>
+        <a-box class="wall" position="9 1.75 -6" rotation="0 0 0" scale="12.2 3.5 0.4"></a-box>
+        <a-box class="wall" position="-9 1.75 -6" rotation="0 0 0" scale="12.2 3.5 0.4"></a-box>
+        <a-box class="wall" position="-3 1.75 0" rotation="0 90 0" scale="12 3.5 0.4"></a-box>
+        <a-box class="wall" position="3 1.75 0" rotation="0 90 0" scale="12 3.5 0.4"></a-box>
+        <a-box class="wall" position="0 1.75 6" rotation="0 0 0" scale="6 3.5 0.4"></a-box>
+        <a-box class="wall" position="0 1.75 -36" rotation="0 0 0" scale="30 3.5 0.4"></a-box>
+        <a-box class="wall" position="-15 1.75 -21" rotation="0 90 0" scale="30 3.5 0.4"></a-box>
+        <!-- Esquinas -->
+        <a-box position="3 1.75 -6" scale="1 3.5 1"></a-box>
+        <a-box position="-3 1.75 -6" scale="1 3.5 1"></a-box>
+        <a-box position="15 1.75 -6" scale="1 3.5 1"></a-box>
+        <a-box position="-15 1.75 -6" scale="1 3.5 1"></a-box>
+        <a-box position="15 1.75 -36.0" scale="1 3.5 1"></a-box>
+        <a-box position="-15 1.75 -36.0" scale="1 3.5 1"></a-box>
+        <!-- Divisores -->
+        <a-box position="0 1.75 -36.0" scale="0.6 3.5 1"></a-box>
+        <a-box position="-15 1.75 -21" scale="1 3.5 0.6"></a-box>
+        <a-box position="15 1.75 -21" scale="1 3.5 0.6"></a-box>
       </a-entity>
 
 
       <!-- Implementación de assets -->
 
       <!-- Bloque central -->
-      <a-entity position="0 0 -23">
-          <a-box class="wall" position="0 1.5 7.6" rotation="0 0 0" scale="8 3 0.4"></a-box>
-          <a-box class="wall" position="4.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
-          <a-box class="wall" position="-4.2 1.5 3.8" rotation="0 90 0" scale="8 3 0.4"></a-box>
-          <a-box class="wall" position="0 1.5 0" rotation="0 0 0" scale="8 3 0.4"></a-box>
-          <a-entity position="0 0 7.8" rotation="0 0 0"
+      <a-entity position="0 0 -21">
+          <!-- Paredes -->
+          <a-box class="wall" position="0 1.75 5" rotation="0 0 0" scale="10 3.5 0.4"></a-box>
+          <a-box class="wall" position="5 1.75 0" rotation="0 90 0" scale="10 3.5 0.4"></a-box>
+          <a-box class="wall" position="-5 1.75 0" rotation="0 90 0" scale="10 3.5 0.4"></a-box>
+          <a-box class="wall" position="0 1.75 -5" rotation="0 0 0" scale="10 3.5 0.4"></a-box>
+          <!-- Esquinas -->
+          <a-box position="5 1.75 5" scale="1 3.5 1"></a-box>
+          <a-box position="5 1.75 -5" scale="1 3.5 1"></a-box>
+          <a-box position="-5 1.75 5" scale="1 3.5 1"></a-box>
+          <a-box position="-5 1.75 -5" scale="1 3.5 1"></a-box>
+          <!-- Puestos-->
+          <a-entity position="0 0 5.2" rotation="0 0 0"
                     tv-expo="video: #multiverse_video; cover: #multiverse_cover; audio: #multiverse_audio; volume: 0.22;
                             description: 'A bombastic puzzle platformer about worlds turned inside out. Shift dimensions at the push of a button, solve brain-twisting logistical riddles, and race through the wilds of the multiverse in a bleakly hilarious (and hilariously bleak) story where everything you know can turn on a dime.'">
           </a-entity>
-          <a-entity position="0 0 -0.2" rotation="0 180 0"
+          <a-entity position="0 0 -5.2" rotation="0 180 0"
                     tv-expo="video: #longgonedays_video; cover: #longgonedays_cover; audio: #longgonedays_audio; volume: 0.3;
                             description: 'A modern-day JRPG that imagines a world of war. Overcome language barriers, forge unlikely friendships, and find hope amidst conflict.'">
           </a-entity>
-          <a-entity position="4.4 0 3.9" rotation="0 90 0"
+          <a-entity position="5.2 0 0" rotation="0 90 0"
                     tv-expo="video: #trolley_video; cover: #trolley_cover; audio: #trolley_audio;
                             description: 'The Trolley Solution is a compilation of point-and-click minigames based on the famous thought experiment originally proposed by Philippa Foot.'">
           </a-entity>
-          <a-entity position="-4.4 0 3.7" rotation="0 -90 0"
+          <a-entity position="-5.23 0 0" rotation="0 -90 0"
                     tv-expo="video: #bubblegum_video; cover: #bubblegum_cover; audio: #bubblegum_audio;
                             description: 'Bubblegum Galaxy is a cozy narrative building game about rebuilding the galaxy tile by tile. Discover and design new planets, complete missions, explore your office and befriend your co-workers... all while trying to find out who deleted the galaxy!'">
           </a-entity>
       </a-entity>
 
       <!-- Pared izquierda -->
-      <a-entity position="-14.6 0 -12.7" rotation="0 90 0"
+      <a-entity position="-14.8 0 -13.6" rotation="0 90 0"
                 tv-expo="video: #crackpots_video; cover: #crackpots_cover; audio: #crackpots_audio; volume: 0.16;
                         description: 'A spellslinging dueling game for up to 4 players.\nChoose among seven cracked mages and use their unique abilities to shoot down your opponent's magical flask while defending yours!\nDestroy your friends (and loved ones) in local or online modes!'">
       </a-entity>
-      <a-entity position="-14.6 0 -25.7" rotation="0 90 0"
+      <a-entity position="-14.8 0 -28.4" rotation="0 90 0"
                 tv-expo="video: #jankenup_video; cover: #jankenup_cover; audio: #jankenup_audio; volume: 0.12;
                         description: 'How far can you go up? Play rock, paper, and scissors while riding an elevator with no maximum floor.'">
       </a-entity>
 
       <!-- Pared derecha -->
-      <a-entity position="14.6 0 -12.7" rotation="0 -90 0"
+      <a-entity position="14.8 0 -13.6" rotation="0 -90 0"
                 tv-expo="video: #colorbound_video; cover: #colorbound_cover; audio: #colorbound_audio; volume: 0.12;
                         description: 'In Colorbound, color is more than just hue.\nAs Anku, an Aymara boy with a unique gift, you'll harness the power of color to shape the environment itself, uncovering hidden paths to navigate challenging and complex puzzles.'">
       </a-entity>
-      <a-entity position="14.6 0 -25.7" rotation="0 -90 0"
+      <a-entity position="14.8 0 -28.4" rotation="0 -90 0"
                 tv-expo="video: #eightfold_video; cover: #eightfold_cover; audio: #eightfold_audio; volume: 0.15;
                         description: 'The path of a Buddhist monk is a path of enlightenment. Find your way through the mystical forest, encounter beautiful creatures, magical places, evil spirits and puzzling challenges that will test if you have what it takes to become a buddha.'">
       </a-entity>
 
       <!-- Pared de al fondo -->
-      <a-entity position="-6.5 0 -34" rotation="0 0 0"
+      <a-entity position="-7.4 0 -35.8" rotation="0 0 0"
                 tv-expo="video: #themound_video; cover: #themound_cover; audio: #themound_audio; volume: 0.14;
                         description: 'In up to four player co-op, form a group of explorers searching for treasure. In this cursed jungle, danger is everywhere and monstrous creatures alter reality. Stay clear-headed and tame the jungle before it devours you…'">
       </a-entity>
-      <a-entity position="6.5 0 -34" rotation="0 0 0"
+      <a-entity position="7.4 0 -35.8" rotation="0 0 0"
                 tv-expo="video: #tormentedsouls_video; cover: #tormentedsouls_cover; audio: #tormentedsouls_audio; volume: 0.1;
                         description: 'Classic survival horror is back! Inspired by the original Resident Evil and Alone in the Dark series, Tormented Souls modernises with a fresh twist on the fixed perspective adventure - as Caroline Walker investigates the mysterious disappearance of twin girls in a terrifying mansion-turned-hospital.'">
       </a-entity>
 
       <!-- Paredes de la entrada -->
-      <a-entity position="9 0 -4.4" rotation="0 180 0"
+      <a-entity position="9 0 -6.2" rotation="0 180 0"
                 tv-expo="video: #protocorgi_video; cover: #protocorgi_cover; audio: #protocorgi_audio; volume: 0.12;
                         description: 'Get ready to Bark’em Up! Play as Bullet, a C³ class (Cute Cybernetic Corgi) pup on his quest to save his owner, a brilliant scientist kidnapped by an alien race that wants to rule the galaxy. ProtoCorgi is a retro pixel art shoot’em up with a strong arcade feel!'">
       </a-entity>
-      <a-entity position="-9 0 -4.4" rotation="0 180 0"
+      <a-entity position="-9 0 -6.2" rotation="0 180 0"
                 tv-expo="video: #unlinked_video; cover: #unlinked_cover; audio: #unlinked_audio; volume: 0.15;
                         description: 'Unlinked Mask is a videogame inspired by the Game Boy but with touches of elevated difficulty. Viewer has been called by the gods to enter the People's Lands, lead his way and overcome the challenges!'">
       </a-entity>
