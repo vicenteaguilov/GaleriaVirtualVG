@@ -81,7 +81,7 @@ Se decidió, por el momento, dejar de lado la selección con el mouse de los ele
 
 ## 5 · Testing
 
-Video del recorrido: https://drive.google.com/file/d/1nEEPH3Q84MpSoNOTcsG_ndrmnqZ3hq00/view?usp=sharing
+Video del recorrido: https://drive.google.com/file/d/1F3TPeuNrK9EDPSoyGrNtzdJVKoNt0wkm/view?usp=sharing
 
 ### Abrir el enlace en ventana privada
 - Resultado: Funciona de la misma forma que en ventanas normales en el navegador.
