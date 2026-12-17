@@ -125,6 +125,7 @@ Video del recorrido: https://drive.google.com/file/d/1nEEPH3Q84MpSoNOTcsG_ndrmnq
 - Interacción con puestos como secciones espaciales del lugar (clickear uno para acercarse inmediatamente a él).
 - Enfoque ajustado de cámara hacia la información relevante de los videojuegos en sus puestos.
 - Descripciones curadas y en español para todos los juegos (actualmente sólo hay tres, los demás cuentan con la descripción de su página de Steam en inglés).
+  - Nota: esto es antes de la presentación final. Actualmente están todas las descripciones curadas implementadas.
 - Un mejor y más bonito botón de comienzo (es obligatorio tenerlo para que funcione la sincronización entre audio y video).
 - Mejoras de optimización para que la experiencia sea fluida en todo navegador.
 - Mejora en la disposición del espacio y posibles ajustes a la estructura de la escena.
