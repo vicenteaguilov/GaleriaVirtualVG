@@ -18,15 +18,57 @@ Una galería virtual que simula una feria de videojuegos, donde el jugador puede
 
 - Herramienta: A-Frame, publicado en GitHub Pages.
 - Archivos que usé:
-  - **activos/colorbound.jpg**: imagen jpg. Origen: página de Steam de "Colorbound". Licencia: Copyright (Whitethorn Games & Panpipe Studio)
+  - **activos/bubblegum.jpg**: imagen jpg. Origen: página de Steam de "Bubblegum Galaxy". Licencia: Copyright
+  - **activos/bubblegum_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/bubblegum_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/colorbound.jpg**: imagen jpg. Origen: página de Steam de "Colorbound". Licencia: Copyright
   - **activos/colorbound_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
-  - **activos/colorbound_video_720p.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
-  - **activos/crackpots.jpg**:  imagen jpg. Origen: página de Steam de "The Amazing Crackpots Club!". Licencia: Copyright (IguanaBee & Astrobard Games)
+  - **activos/colorbound_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/crackpots.jpg**:  imagen jpg. Origen: página de Steam de "The Amazing Crackpots Club!". Licencia: Copyright
   - **activos/crackpots_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
-  - **activos/crackpots_video_720p.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
-  - **activos/pow.mp3**: audio mp3. Origen: https://www.myinstants.com/, extraído del juego "Jet Set Radio". Licencia: Copyright (Sega)
-  - **activos/soda.glb**: modelo 3D. Origen: https://poly.pizza/, hecho por Kenney. Licencia: CC0
-  - **activos/tv.glb**:modelo 3D. Origen: https://poly.pizza/, hecho por Kenney. Licencia: CC0
+  - **activos/crackpots_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/eightfold.jpg**: imagen jpg. Origen: página de Steam de "The Eightfold Path". Licencia: Copyright
+  - **activos/eightfold_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/eightfold_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/jankenup.jpg**: imagen jpg. Origen: página de Steam de "JanKenUP!". Licencia: Copyright
+  - **activos/jankenup_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/jankenup_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/longgonedays.jpg**: imagen jpg. Origen: página de Steam de "Long Gone Days". Licencia: Copyright
+  - **activos/longgonedays_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/longgonedays_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/multiverse.jpg**: imagen jpg. Origen: página de Steam de "What Lies in the Multiverse". Licencia: Copyright
+  - **activos/multiverse_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/multiverse_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/protocorgi.jpg**: imagen jpg. Origen: página de Steam de "ProtoCorgi". Licencia: Copyright
+  - **activos/protocorgi_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/protocorgi_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/themound.jpg**: imagen jpg. Origen: página de Steam de "The Mound: Omen of Cthulhu". Licencia: Copyright
+  - **activos/themound_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/themound_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/tormentedsouls.jpg**: imagen jpg. Origen: página de Steam de "Tormented Souls". Licencia: Copyright
+  - **activos/tormentedsouls_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/tormentedsouls_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/trolley.jpg**: imagen jpg. Origen: página de Steam de "The Trolley Solution". Licencia: Copyright
+  - **activos/trolley_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/trolley_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/unlinked.jpg**: imagen jpg. Origen: página de Steam de "Unlinked Mask". Licencia: Copyright
+  - **activos/unlinked_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+  - **activos/unlinked_video_720p_small.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
+    
+  - **activos/joystick.glb**: modelo 3D. Origen: https://sketchfab.com/, hecho por marishka1611. Licencia: CC Attribution
+  - **activos/flat_screen.glb**: modelo 3D. Origen: https://www.innerscene.com/, anónimo. Licencia: CC0
+  - **activos/floor.glb**: modelo 3D. Origen: https://www.magnific.com/, hecho por benzoix. Licencia: CC0
 
 ## 4 · Decisiones
 
@@ -73,9 +115,9 @@ Video del recorrido: https://drive.google.com/file/d/1nEEPH3Q84MpSoNOTcsG_ndrmnq
 
 ## 6 · Uso de IA
 
-Utilicé Deepseek para obtener documentación más rápida con respecto a features que necesitaba, como implementación de videos como texturas y el uso de sonido espacial.
-Utilicé Claude para código técnico que no pude lograr por mi cuenta, como colisiones con paredes, sonido espacial que respeta obstáculos, y sincronización entre audio y video. Los trozos de código específicos están especificados dentro del index.
-Utilicé Claude también para ayuda con errores que no lograba solucionar por más que intentara, como un largo tiempo en que los videos simplemente no se reproducían.
+- Utilicé Deepseek para obtener documentación más rápida con respecto a features que necesitaba, como implementación de videos como texturas y el uso de sonido espacial.
+- Utilicé Claude para código técnico que no pude lograr por mi cuenta, como colisiones con paredes, sonido espacial que respeta obstáculos, y sincronización entre audio y video. Los trozos de código específicos están especificados dentro del index.
+- Utilicé Claude también para ayuda con errores que no lograba solucionar por más que intentara, como un largo tiempo en que los videos simplemente no se reproducían.
 
 ## 7 · Pendientes 
 
