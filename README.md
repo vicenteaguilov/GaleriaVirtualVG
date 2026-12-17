@@ -11,8 +11,8 @@ Una galería virtual que simula una feria de videojuegos, donde el jugador puede
 ## 2 · Cómo se usa
 
 - Enlace a la escena: https://vicenteaguilov.github.io/GaleriaVirtualVG/
-- Dispositivo pensado: computador
-- Al entrar: el jugador se encuentra en la entrada de la galería, desde donde se pueden ver la mayoría de los puestos con videojuegos moviendo la cámara con el mouse. Puede moverse libremente con las teclas WASD o clickeando con el mouse algún punto en el suelo. Clickear el espacio de un puesto permite posicionar al jugador en un puesto predefinido donde se aprecia bien el puesto completo, con un tráiler reproduciéndose e información a la mano, también clickeable para enfocar la cámara en ella.
+- Dispositivo pensado: computador en navegadores web (idealmente navegadores Chromium).
+- Al entrar: el jugador se encuentra en la entrada de la galería, desde donde se pueden ver la mayoría de los puestos con videojuegos moviendo la cámara con el mouse. Puede moverse libremente con las teclas WASD. Los distintos puestos cuentan con tráilers reproduciéndose (se pueden escuchar espacialmente al acercarse), una portada y una descripción curada. Se pueden ver los videos reproduciéndose desde lejos, todos a la vez.
 
 ## 3 · Cómo está hecha
 
@@ -24,26 +24,18 @@ Una galería virtual que simula una feria de videojuegos, donde el jugador puede
   - **activos/crackpots.jpg**:  imagen jpg. Origen: página de Steam de "The Amazing Crackpots Club!". Licencia: Copyright (IguanaBee & Astrobard Games)
   - **activos/crackpots_audio.mp3**: audio mp3. Origen: extraído de tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
   - **activos/crackpots_video_720p.mp4**: video mp4. Origen: tráiler oficial en YouTube. Licencia: Licencia estándar de YouTube
-  - **activos/doorway.glb**: modelo 3D. Origen: https://poly.pizza, hecho por Kenney. Licencia: CC0
-  - **activos/paw.mp3**: audio mp3. Origen: https://www.myinstants.com/, extraído del juego "Jet Set Radio". Licencia: Copyright (Sega)
-  - **activos/paw_3.mp3**: audio mp3. Origen: https://www.myinstants.com/, extraído del juego "Jet Set Radio". Licencia: Copyright (Sega)
-  - **activos/paw_full.mp3**: audio mp3. Origen: https://www.myinstants.com/, extraído del juego "Jet Set Radio". Licencia: Copyright (Sega)
-  - **activos/paw_fullfull.mp3**: audio mp3. Origen: https://www.myinstants.com/, extraído del juego "Jet Set Radio". Licencia: Copyright (Sega)
-  - **activos/silla.glb**: modelo 3D. Origen: https://poly.pizza/, hecho por Kenney. Licencia: CC0
-  - **activos/skate.glb**: modelo 3D. Origen: https://poly.pizza/, hecho por Kenney. Licencia: CC0
+  - **activos/pow.mp3**: audio mp3. Origen: https://www.myinstants.com/, extraído del juego "Jet Set Radio". Licencia: Copyright (Sega)
   - **activos/soda.glb**: modelo 3D. Origen: https://poly.pizza/, hecho por Kenney. Licencia: CC0
-  - **activos/table.glb**: modelo 3D. Origen: https://poly.pizza/, hecho por Kenney. Licencia: CC0
   - **activos/tv.glb**:modelo 3D. Origen: https://poly.pizza/, hecho por Kenney. Licencia: CC0
-  
-**Nota**: los archivos "paw.mp3" y derivados son placeholders utilizados con fines cómicos en el desarrollo, y no formarán parte del producto final.
 
 ## 4 · Decisiones
 
-A pesar de no estar aún completamente implementado, decidí que la galería se divida en puestos claramente seccionados. Cada uno cuenta con decoraciones y su monitor principal donde corre el tráiler del juego en loop, y se puede simplemente clickear el sector para moverse a él y tener una buena vista de la información del juego. El seccionado me permite también manejar el volumen espacial de forma más cómoda, considerando que los tráilers están siempre reproduciéndose y no debiesen interferir entre sí.
-Decidí también separar el audio de los videos por motivos de optimización. Surge gracias a ello la dificultad de que estén siempre sincronizados, y algunos errores del audio en específico.
+A pesar de no estar aun completamente implementado, decidí que la galería se divida en puestos claramente seccionados. Cada uno cuenta una pared coloreada y su monitor principal donde corre el tráiler del juego en loop, y se puede simplemente acercarse a él y tener una buena vista de la información del juego. Los puestos están colocados en la escena de forma que el audio de los videos nunca llegue a interpolarse entre sí.
+Decidí también separar el audio de los videos por motivos de optimización. Surge gracias a ello la dificultad de que estén siempre sincronizados, y algunos errores del audio en específico, pero eso fue manejable con código externo (no hecho por mí, tristemente, pero está indicado tanto en este documento como en el código).
 
-Respecto a la solemne 1, un cambio importante fue el de la calidad de videos e imágenes. Originalmente, considerando la potencia de computadores, su resolución y la poca cantidad de polígonos en escena, esperaba poder usar videos e imágenes de alta resolución, pero eso creo inmediatamente problemas de rendimiento incluso con sólo dos videos reproduciéndose al mismo tiempo. Además, nada estará nunca en pantalla completa, por lo que la resolución excesiva era innecesaria.
-La decisión de los puestos seccionados y con decoraciones propias también fue un cambio, puesto que antes lo había limitado más en temas de alcance. Durante el desarrollo me di cuenta de que era posiblemente una limitación muy estricta, por lo que decidí darle más espacio al decorado.
+Cambios importantes que han ido surgiendo con el tiempo tienen más que nada que ver con la visualización y el funcionamiento de la sala y los puestos. Establecer una forma y estructura cómoda visualmente para la galería fue un proceso de ensayo y error, y para lograr ciertas cosas fue necesario agregar colisiones con paredes, código que también fue conseguido a través de IA al salirse de mis conocimientos.
+
+Se decidió, por el momento, dejar de lado la selección con el mouse de los elementos, y, en vez de eso, simplemente dejarlos en clara disposición en la sala, sin requerir clicks o hovers para ver las descripciones. Hubo muchos cambios también en cuanto a la calidad de los videos para temas de optimización, utilizando herramientas como ffmepg para reducir considerablemente el tamaño de éstos.
 
 ## 5 · Testing
 
@@ -54,35 +46,59 @@ Video del recorrido: https://drive.google.com/file/d/1nEEPH3Q84MpSoNOTcsG_ndrmnq
 - Ajuste que hice: Ninguno para esto en específico, al menos.
 
 ### Dispositivo elegido
-- Resultado: Funcional y cómodo, pero de menor rendimiento del que esperaba (es bastante distinto correr una aplicación web que local). Requiere aún así hacer ajustes de valores para que el movimiento se sienta bien.
+- Resultado: Funcional y cómodo, pero de menor rendimiento del que esperaba (es bastante distinto correr una aplicación web que local). Sin embargo, en algunos navegadores no se escucha el audio de los videos (por ejemplo, Firefox).
 - Ajuste que hice: Valores en cuanto a tamaño de escenas, movimiento, velocidades, etc., cosa de ajustarse mejor al escenario y el tipo de experiencia.
 
 ### Interacciones, una por una
-- Resultado: Moverse con WASD; arrastrar la cámara con click izquierdo; observar pantallas y videos; escuchar videos en las pantallas; hacer hover sobre pantallas para ver información en texto e imágenes
-- Ajuste que hice: Funcionalidad para ver información en detalle al hacer hover sobre las pantallas, y ajustados algunos bugs al respecto.
+- Resultado (1): Moverse con WASD.
+- Ajuste que hice (1): Cambios en valores de velocidad para ajustarse mejor al tamaño de la sala y la experiencia esperada para el recorrido. Colisiones con paredes para no salirse de los límites de la sala.
+- Resultado (2): Arrastrar la cámara con el click izquierdo.
+- Ajuste que hice (2): Ninguno. Funciona por default.
+- Resultado (3): Observar pantallas y videos.
+- Ajuste que hice (3): Mejoras a la disposición de videos, imágenes y textos para que todo sea visualizable al mismo tiempo. Aumentada la altura de la cámara para que parezca más la de una persona real y tenga un mejor ángulo de vista.
+- Resultado (4): Escuchar videos en las pantallas.
+- Ajuste que hice (4): Sincronización forzada con los videos respectivos. Ajustes a los valores del sonido espacial para hacerlo más cómodo y funcional.
 
 ### Sonido con audífonos
-- Resultado: Funcional en cuanto al sonido espacial, pero requiere ajustes de volumen para una mejor experiencia.
-- Ajuste que hice: Ajustes de valores para el sonido espacial, cosa de que no se intersecten entre sí.
+- Resultado: Funcional en cuanto al sonido espacial.
+- Ajuste que hice: Ajustes de valores para el sonido espacial, cosa de que no se interpolen entre sí. Ajustes de volumen para que los distintos videos suenen parejos.
 
 ### Fluidez del recorrido
-- Resultado: Recorrido fluido, aunque con rendimiento un tanto peor al que esperaba. Faltan ajustes de velocidad (cámara y movimiento).
+- Resultado: Recorrido fluido, aunque con rendimiento más variable del que esperaba (puede variar bastante la velocidad y fluidez según el navegador, sobre todo si no es Chromium).
 - Ajuste que hice: Ajustes de valores generales para hacer que el movimiento se sienta mejor.
 
 ### Entrar como si fuera la primera vez
 - Resultado: Vista inmediata al contenido de la sala y un único pasillo por el cual moverse para entrar. No cuenta con indicaciones de controles.
-- Ajuste que hice: Pasillo de entrada y posicionamiento de elementos para que todo sea visible desde el comienzo.
+- Ajuste que hice: Pasillo de entrada y posicionamiento de elementos para que casi todo sea visible desde el comienzo, aunque con una estructura de la sala que permite que no todo sea inmediatamente visible, ordenando los puestos por categorías similares e incitando a la exploración.
 
 ## 6 · Uso de IA
 
-Utilicé Deepseek para obtener documentación más rápida con respecto a features que necesitaba, como implementación de videos como texturas y el uso de sonido espacial. No solicité código.
+Utilicé Deepseek para obtener documentación más rápida con respecto a features que necesitaba, como implementación de videos como texturas y el uso de sonido espacial.
+Utilicé Claude para código técnico que no pude lograr por mi cuenta, como colisiones con paredes, sonido espacial que respeta obstáculos, y sincronización entre audio y video. Los trozos de código específicos están especificados dentro del index.
+Utilicé Claude también para ayuda con errores que no lograba solucionar por más que intentara, como un largo tiempo en que los videos simplemente no se reproducían.
 
-## 7 · Pendientes para el examen
+## 7 · Pendientes 
 
-- Implementación modular de puestos de videojuegos (un mismo set de componentes que sea replicable por código sólo cambiando valores, sin tener que copiar y pegar todo varias veces)
-- Modelos 3D para decorar
-- Interacción con puestos como secciones espaciales del lugar
-- Enfoque ajustado de cámara hacia la información relevante de los videojuegos en sus puestos
-- Ajustes de movimiento y fluidez
-- Ajustes de optimización
-- Al menos 5 juegos en total en la sala
+- Más decoraciones para que la escena se sienta viva, con colores más pulidos y mejores texturas.
+- Interacción con puestos como secciones espaciales del lugar (clickear uno para acercarse inmediatamente a él).
+- Enfoque ajustado de cámara hacia la información relevante de los videojuegos en sus puestos.
+- Descripciones curadas y en español para todos los juegos (actualmente sólo hay tres, los demás cuentan con la descripción de su página de Steam en inglés).
+- Un mejor y más bonito botón de comienzo (es obligatorio tenerlo para que funcione la sincronización entre audio y video).
+- Mejoras de optimización para que la experiencia sea fluida en todo navegador.
+- Mejora en la disposición del espacio y posibles ajustes a la estructura de la escena.
+
+## 8 · Hoja de ruta
+
+### Hoy
+- Lo que mi escena ya hace: mostrar múltiples juegos chilenos en un recorrido similar a una galería, incluyendo videos, imágenes, descripciones e información de autores y premios.
+### Siguiente versión
+- La primera mejora que haría, con lo que ya sé: actualizar todas las descripciones; ahora mismo la mayoría son sólo las descripciones de sus páginas de Steam en inglés, pero la idea es que sean textos en español curados por mí, como una forma más personal de describir qué tienen de especial dichos juegos.
+- También ajustaría las posiciones de los textos e imágenes para que se adapten a distintos largos; si las descripciones son muy extensas, se ve muy comprimido.
+- Lo siguiente sería colocar espacios o indicaciones en el suelo frente a los puestos que delimiten el lugar desde donde mejor se ve cada uno, pudiendo apreciar tanto los videos como las imágenes y descripciones al mismo tiempo. Luego de ello, hacer que dichos espacios/indicaciones sean clickeables para que el usuario se mueva directamente ahí y la cámara se ajuste automáticamente.
+- Eventualmente, a futuro (pero esto es algo que no tengo definido cómo, así que es más un deseo que una decisión), implementar interacciones con las pantallas para que las descripciones se muestren de forma más dinámica y cómoda, dando la opción también de poner un video en pantalla completa.
+### Si el proyecto crece
+- Tendencia que sumaría (sección 1 de esta guía): Modelos de negocio (obtener financiamiento).
+- Para qué la usaría en mi experiencia: Para financiar artistas 3D que le den vida a la sala y la vuelvan realmente llamativa y agradable de explorar. También programadores para optimizar la experiencia en web, y testers para dicho proceso. El financiamiento sirve también para toda gestión relacionada a su publicación y difusión a través de medios.
+### Cómo se podría financiar o mostrar
+- Quién podría mostrarlo o financiarlo: El financiamiento podría obtenerse desde fondos de cultura, considerando la propuesta de expansión y difusión cultural que es, y lo que aporta al descubrimiento de la industria de videojuegos chilena.
+- Dónde se viviría la experiencia: Considerando que sigue siendo una experiencia web que no busca opacar otros medios de difusión (ni las mismas ferias de videojuegos en físico), puede compartirse en forma de QR en espacios en distintas ferias o eventos para quienes queden con ganas de más, tras haber descubierto y probado algunos juegos chilenos.
